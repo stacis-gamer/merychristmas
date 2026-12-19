@@ -1,0 +1,456 @@
+:root {
+  --bg-matte: #141312;
+  --surface-glass: rgba(24, 23, 22, 0.56);
+  --surface-light: rgba(246, 243, 238, 0.94);
+  --border-hairline: rgba(255, 255, 255, 0.16);
+  --text-primary: #f5f2ec;
+  --text-muted: rgba(245, 242, 236, 0.72);
+  --accent-warm: #f0cf96;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-matte);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg-matte);
+}
+
+#unity-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  background: #141312;
+}
+
+/* =========================================================================
+   HOME SCREEN (LIVE UNOBSTRUCTED CHRISTMAS TREE VIEW — PORTRAIT ON MOBILE)
+   ========================================================================= */
+.home-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: max(28px, env(safe-area-inset-top)) 24px max(34px, env(safe-area-inset-bottom));
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 15, 14, 0.42) 0%,
+    rgba(16, 15, 14, 0) 24%,
+    rgba(16, 15, 14, 0) 70%,
+    rgba(16, 15, 14, 0.56) 100%
+  );
+}
+
+.home-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home-kicker {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  opacity: 0.92;
+}
+
+.home-title {
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.home-actions {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.home-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* =========================================================================
+   CENTER CROSSHAIR & DESKTOP HOVER PROMPT
+   ========================================================================= */
+.crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1.5px rgba(20, 19, 18, 0.45);
+  pointer-events: none;
+  z-index: 20;
+  transition: width 0.14s ease, height 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.crosshair.is-hovering {
+  width: 14px;
+  height: 14px;
+  background: rgba(240, 207, 150, 0.22);
+  box-shadow: 0 0 0 2px var(--accent-warm), 0 0 12px rgba(240, 207, 150, 0.55);
+}
+
+.hover-prompt-desktop {
+  position: fixed;
+  top: calc(50% + 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(20, 19, 18, 0.72);
+  border: 1px solid rgba(240, 207, 150, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.hover-key {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(240, 207, 150, 0.18);
+  color: var(--accent-warm);
+}
+
+/* =========================================================================
+   TOP HUD BAR
+   ========================================================================= */
+.hud-top {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.hud-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.hud-btn {
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(38, 36, 34, 0.78);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* =========================================================================
+   LOADING / ERROR / ROTATE CARDS
+   ========================================================================= */
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 15, 14, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 60;
+  padding: 24px;
+}
+
+.overlay-card {
+  width: 100%;
+  max-width: 330px;
+  padding: 28px 24px;
+  border-radius: 18px;
+  background: rgba(24, 23, 22, 0.88);
+  border: 1px solid var(--border-hairline);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.overlay-title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.overlay-sub {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-warm);
+  transition: width 0.12s linear;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--surface-light);
+  color: #161514;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.primary-btn:active {
+  transform: scale(0.97);
+}
+
+.ghost-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resume-banner {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  color: var(--text-primary);
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* =========================================================================
+   MOBILE DUAL-THUMB CONTROLS + INTERACT TOUCH ICON
+   ========================================================================= */
+.mobile-touch-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.look-pad {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 56%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joystick-zone {
+  position: fixed;
+  left: max(24px, env(safe-area-inset-left));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: rgba(24, 23, 22, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joystick-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(246, 243, 238, 0.85);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Frosted Touch Interact Button (Mobile Only, Appears on Crosshair Hover) */
+.mobile-interact-wrap {
+  position: fixed;
+  right: max(28px, env(safe-area-inset-right));
+  bottom: max(32px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  z-index: 35;
+  animation: popIn 0.16s ease-out;
+}
+
+.mobile-interact-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 207, 150, 0.72);
+  background: rgba(24, 23, 22, 0.68);
+  color: var(--accent-warm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), 0 0 18px rgba(240, 207, 150, 0.24);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.1s ease;
+}
+
+.mobile-interact-btn:active {
+  transform: scale(0.92);
+  background: rgba(240, 207, 150, 0.24);
+}
+
+.mobile-interact-label {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 19, 18, 0.72);
+  border: 1px solid var(--border-hairline);
+  font-size: 11px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Subtle Interaction Feedback Toast */
+.interact-toast {
+  position: fixed;
+  top: max(62px, calc(env(safe-area-inset-top) + 48px));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(24, 23, 22, 0.82);
+  border: 1px solid rgba(240, 207, 150, 0.4);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  color: var(--accent-warm);
+  pointer-events: none;
+  z-index: 45;
+  animation: popIn 0.18s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile Rotate-to-Landscape Prompt (ONLY Shown After Entering Free-Roam) */
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(16, 15, 14, 0.92);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.rotate-icon {
+  width: 44px;
+  height: 28px;
+  margin: 0 auto 4px;
+  border: 2px solid var(--accent-warm);
+  border-radius: 6px;
+  animation: tiltHint 2.2s ease-in-out infinite;
+}
+
+@keyframes tiltHint {
+  0%, 20% { transform: rotate(90deg); }
+  55%, 80% { transform: rotate(0deg); }
+  100% { transform: rotate(90deg); }
+}
